@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PakaiAja — App Demo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--or:#FF6B35;--nv:#0C1A2E;--nv2:#1E3A5C;--gn:#10B981;--gy:#64748B;--lt:#F8FAFC;--bd:#E2E8F0;--tx:#0F172A}
+body{font-family:'DM Sans',sans-serif;background:#0a0a0a;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px;gap:16px}
+h1{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;font-size:22px;font-weight:800}
+.sub{color:#475569;font-size:12px}
+.pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:680px}
+.pill{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid #1E293B;color:#475569;background:transparent;font-family:'DM Sans',sans-serif}
+.pill.on{background:var(--or);border-color:var(--or);color:#fff}
+.app{width:390px;height:844px;border-radius:52px;overflow:hidden;position:relative;border:10px solid #1a1a1a;box-shadow:0 40px 100px rgba(0,0,0,.8);background:#fff}
+.sc{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.sc.on{display:flex}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.sb.dk{background:var(--nv)}.sb.wh{background:#fff;border-bottom:1px solid var(--bd)}
+.sbt.w{color:#fff;font-size:13px;font-weight:700}.sbt.b{color:var(--nv);font-size:13px;font-weight:700}
+.sbi{display:flex;gap:4px}.sd{width:5px;height:5px;border-radius:50%}.sd.w{background:#fff}.sd.b{background:var(--nv)}
+.scr{flex:1;overflow-y:auto}.scr::-webkit-scrollbar{display:none}
+.bp{background:var(--or);color:#fff;border:none;border-radius:16px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.bp:active{opacity:.85}
+.bs{background:#fff;color:var(--or);border:2px solid var(--or);border-radius:16px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif}
+.inp{width:100%;border:1.5px solid var(--bd);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--tx);background:var(--lt);outline:none;font-family:'DM Sans',sans-serif}
+.inp:focus{border-color:var(--or);background:#fff}
+textarea.inp{resize:none}
+select.inp{cursor:pointer;appearance:none}
+.card{background:#fff;border-radius:18px;border:1px solid var(--bd);padding:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card:active{opacity:.9}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--bd);background:#fff;color:var(--gy);white-space:nowrap}
+.chip.on{background:var(--or);color:#fff;border-color:var(--or)}
+.bg{background:#DCFCE7;color:#15803D;display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700}
+.bo{background:#FEF3C7;color:#B45309;display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700}
+.bb{background:#DBEAFE;color:#1D4ED8;display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700}
+.br{background:#FEE2E2;color:#DC2626;display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700}
+.bpu{background:#EDE9FE;color:#6D28D9;display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:700}
+.avt{border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0}
+.bnav{height:72px;background:#fff;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-around;flex-shrink:0;padding-bottom:10px}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 8px}
+.ni-ic{font-size:22px;line-height:1}.ni-lb{font-size:10px;font-weight:600;color:#94A3B8}
+.ni.on .ni-lb{color:var(--or)}
+.nplus{width:50px;height:50px;background:var(--or);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;margin-top:-22px;box-shadow:0 8px 24px rgba(255,107,53,.5);cursor:pointer}
+.tog{width:48px;height:28px;border-radius:14px;background:#E2E8F0;position:relative;cursor:pointer}
+.tog.on{background:var(--or)}
+.tog-t{width:24px;height:24px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:left .25s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tog.on .tog-t{left:22px}
+.ovl{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:100;display:none;align-items:flex-end}
+.ovl.on{display:flex}
+.bsh{background:#fff;border-radius:28px 28px 0 0;padding:20px;width:100%;max-height:88%;overflow-y:auto}
+.bsh::-webkit-scrollbar{display:none}
+.bsh-h{width:40px;height:5px;background:#E2E8F0;border-radius:3px;margin:0 auto 18px}
+.tst{position:absolute;bottom:84px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(15,23,42,.95);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;z-index:300;white-space:nowrap}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ic{background:#fff;border-radius:18px;border:1px solid var(--bd);overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.ic:active{opacity:.9}
+.ic img{width:100%;height:115px;object-fit:cover;display:block}
+.ic-b{padding:10px}
+.ic-n{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-p{font-size:13px;font-weight:700;color:var(--or)}
+.ic-m{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.dv{height:1px;background:var(--bd);margin:14px 0}
+.slb{font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.7px;margin:14px 0 8px}
+.hdr{padding:12px 20px;border-bottom:1px solid var(--bd);background:#fff;flex-shrink:0}
+.back{display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:8px;color:var(--or);font-size:13px;font-weight:700}
+.stbar{display:flex;border-bottom:1px solid var(--bd);flex-shrink:0}
+.stt{flex:1;text-align:center;padding:11px;cursor:pointer;border-bottom:2.5px solid transparent}
+.stt.on{border-bottom-color:var(--or)}
+.stt.on .stlb{color:var(--or);font-weight:700}
+.stlb{font-size:11px;color:#94A3B8;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pslot{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.pslot img{width:100%;height:100%;object-fit:cover}
+.pslot.empty{border:2px dashed #CBD5E1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--lt)}
+.prm{position:absolute;top:4px;right:4px;width:22px;height:22px;background:rgba(0,0,0,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cday{font-size:10px;font-weight:700;color:#94A3B8;padding:4px}
+.ccell{padding:7px 2px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--tx)}
+.ccell:hover:not(.dis){background:#FEF3C7}
+.ccell.sel{background:var(--or);color:#fff}
+.ccell.range{background:#FEE2D5;color:var(--or)}
+.ccell.dis{color:#CBD5E1;cursor:default}
+.ccell.tod{border:1.5px solid var(--or)}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.5;margin-bottom:4px}
+.msg.recv{background:#F1F5F9;color:var(--tx);border-radius:4px 18px 18px 18px;align-self:flex-start}
+.msg.sent{background:var(--or);color:#fff;border-radius:18px 4px 18px 18px;align-self:flex-end}
+.msg-t{font-size:10px;color:#94A3B8;margin-bottom:8px}
+.msg-t.r{text-align:right}
+.promo{min-width:210px;border-radius:18px;padding:16px;cursor:pointer;flex-shrink:0}
+.promo:active{opacity:.9}
+.sub-card{border-radius:20px;padding:20px;margin-bottom:12px;position:relative;overflow:hidden}
+.stat{background:rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center;cursor:pointer}
+.stat-v{font-size:18px;font-weight:800;color:#fff}
+.stat-l{font-size:10px;color:#94A3B8;margin-top:2px}
+.mr{display:flex;justify-content:space-between;align-items:center}
+.mr-l{font-size:14px;color:var(--tx)}
+.lc{display:flex;gap:12px;background:#fff;border-radius:16px;border:1px solid var(--bd);padding:12px;cursor:pointer;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.lc:active{opacity:.9}
+.lc img{width:78px;height:78px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.ocard{background:#fff;border-radius:18px;border:1px solid var(--bd);padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+</style>
+</head>
+<body>
+<h1>PakaiAja</h1>
+<p class="sub">Fully Functional App Demo</p>
+<div class="pills" id="pills">
+  <button class="pill on" onclick="go('splash')">Splash</button>
+  <button class="pill" onclick="go('login')">Login</button>
+  <button class="pill" onclick="go('home')">Home</button>
+  <button class="pill" onclick="go('search')">Cari</button>
+  <button class="pill" onclick="go('detail')">Detail</button>
+  <button class="pill" onclick="go('chat')">Chat</button>
+  <button class="pill" onclick="go('checkout')">Checkout</button>
+  <button class="pill" onclick="go('success')">Sukses</button>
+  <button class="pill" onclick="go('add')">Pasang Iklan</button>
+  <button class="pill" onclick="go('mylist')">Iklan Saya</button>
+  <button class="pill" onclick="go('orders')">Pesanan</button>
+  <button class="pill" onclick="go('sub')">Subscription</button>
+  <button class="pill" onclick="go('profile')">Profil</button>
+</div>
+<div class="app" id="app">
+<div class="tst" id="toast"></div>
+
+<!-- SPLASH -->
+<div class="sc on" id="sc-splash" style="background:var(--nv);align-items:center;justify-content:center">
+  <div style="text-align:center;padding:40px">
+    <div style="width:100px;height:100px;background:var(--or);border-radius:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:52px;box-shadow:0 20px 40px rgba(255,107,53,.4)">&#128717;</div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:36px;font-weight:800;color:#fff;margin-bottom:6px">PakaiAja</div>
+    <div style="font-size:14px;color:#64748B;margin-bottom:50px">Sewakan. Pinjam. Hemat.</div>
+    <button class="bp" style="width:260px;margin-bottom:14px" onclick="go('login')">Mulai Sekarang</button>
+    <div style="font-size:13px;color:#475569;cursor:pointer" onclick="go('login')">Sudah punya akun? <span style="color:var(--or);font-weight:700">Masuk</span></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="sc" id="sc-login" style="background:#fff">
+  <div style="background:var(--nv);padding:48px 24px 28px;text-align:center;flex-shrink:0">
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:6px">Selamat Datang!</div>
+    <div style="font-size:14px;color:#64748B">Masuk ke akun PakaiAja kamu</div>
+  </div>
+  <div class="scr" style="padding:24px 20px">
+    <div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Email / No. HP</div>
+    <input class="inp" type="text" value="revido@email.com" style="margin-bottom:10px"/>
+    <div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Password</div>
+    <input class="inp" type="password" value="12345678" style="margin-bottom:8px"/>
+    <div style="text-align:right;margin-bottom:20px"><span style="font-size:13px;color:var(--or);font-weight:700;cursor:pointer" onclick="t('Link reset dikirim!')">Lupa Password?</span></div>
+    <button class="bp" onclick="go('home')">Masuk</button>
+    <div style="text-align:center;margin:14px 0;font-size:13px;color:#94A3B8">atau</div>
+    <button class="bs" onclick="go('home')">Lanjut dengan Google</button>
+    <div style="text-align:center;margin-top:18px;font-size:13px;color:#64748B">Belum punya akun? <span style="color:var(--or);font-weight:700;cursor:pointer" onclick="t('Halaman daftar')">Daftar</span></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="sc" id="sc-home">
+  <div class="sb dk"><span class="sbt w">9:41</span><div class="sbi"><div class="sd w"></div><div class="sd w"></div><div class="sd w"></div></div></div>
+  <div style="background:var(--nv);padding:10px 20px 18px;flex-shrink:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div><div style="font-size:13px;color:#64748B">Halo, Revido! &#128075;</div><div style="font-family:Plus Jakarta Sans,sans-serif;font-size:19px;font-weight:800;color:#fff">Mau sewa apa hari ini?</div></div>
+      <div class="avt" style="width:42px;height:42px;font-size:16px;cursor:pointer" onclick="go('profile')">R</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div style="flex:1;background:rgba(255,255,255,.1);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:8px;cursor:pointer" onclick="go('search')">
+        <span>&#128269;</span><span style="font-size:14px;color:#64748B">Cari barang sewa...</span>
+      </div>
+      <div style="background:var(--or);border-radius:14px;padding:11px;cursor:pointer;display:flex;align-items:center" onclick="showOvl('filter-ovl')"><span>&#9881;</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;margin-top:10px;cursor:pointer" onclick="t('Pilih lokasi lain')"><span>&#128205;</span><span style="font-size:12px;color:#E0F2FE;font-weight:500">Jakarta Selatan</span><span style="color:#64748B;font-size:11px">&#9660;</span></div>
+  </div>
+  <div style="padding:10px 20px;overflow-x:auto;display:flex;gap:6px;flex-shrink:0;scrollbar-width:none" id="home-chips">
+    <div class="chip on" data-cat="all" onclick="selChip(this,'home')">Semua</div>
+    <div class="chip" data-cat="kamera" onclick="selChip(this,'home')">&#128247; Kamera</div>
+    <div class="chip" data-cat="drone" onclick="selChip(this,'home')">&#128641; Drone</div>
+    <div class="chip" data-cat="outdoor" onclick="selChip(this,'home')">&#9978; Outdoor</div>
+    <div class="chip" data-cat="gaming" onclick="selChip(this,'home')">&#127918; Gaming</div>
+    <div class="chip" data-cat="alat" onclick="selChip(this,'home')">&#128295; Alat</div>
+  </div>
+  <div class="scr" style="padding:0 20px 16px">
+    <div style="display:flex;gap:10px;overflow-x:auto;margin-bottom:14px;padding:4px 0;scrollbar-width:none">
+      <div class="promo" style="background:linear-gradient(135deg,var(--or),#F59E0B)" onclick="go('sub')">
+        <div style="font-size:11px;color:rgba(255,255,255,.8);margin-bottom:3px">&#128293; Upgrade Sekarang</div>
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:14px;font-weight:800;color:#fff;margin-bottom:3px">Paid Plan Rp 49rb/bln</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.7)">Listing unlimited + Analytics</div>
+      </div>
+      <div class="promo" style="background:linear-gradient(135deg,var(--nv),var(--nv2))" onclick="t('Asuransi gratis aktif!')">
+        <div style="font-size:11px;color:rgba(255,255,255,.8);margin-bottom:3px">&#128737; Perlindungan</div>
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:14px;font-weight:800;color:#fff;margin-bottom:3px">Asuransi Gratis 7 Hari</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.7)">Untuk member baru</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:16px;font-weight:800;color:var(--tx)">Dekat Kamu</div>
+      <span style="font-size:13px;color:var(--or);font-weight:700;cursor:pointer" onclick="go('search')">Lihat Semua</span>
+    </div>
+    <div class="igrid" id="home-grid"></div>
+  </div>
+  <div class="bnav">
+    <div class="ni on" onclick="go('home')"><div class="ni-ic">&#127968;</div><div class="ni-lb" style="color:var(--or)">Beranda</div></div>
+    <div class="ni" onclick="go('search')"><div class="ni-ic">&#128269;</div><div class="ni-lb">Cari</div></div>
+    <div class="nplus" onclick="go('add')">+</div>
+    <div class="ni" onclick="go('orders')"><div class="ni-ic">&#128203;</div><div class="ni-lb">Pesanan</div></div>
+    <div class="ni" onclick="go('profile')"><div class="ni-ic">&#128100;</div><div class="ni-lb">Profil</div></div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="sc" id="sc-search">
+  <div class="sb wh"><span class="sbt b">9:41</span><div class="sbi"><div class="sd b"></div><div class="sd b"></div><div class="sd b"></div></div></div>
+  <div style="padding:10px 20px;background:#fff;border-bottom:1px solid var(--bd);flex-shrink:0">
+    <div style="display:flex;gap:8px">
+      <div style="flex:1;background:var(--lt);border:1.5px solid var(--bd);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:8px">
+        <span>&#128269;</span><input id="s-inp" placeholder="Cari barang..." style="border:none;background:transparent;font-size:14px;outline:none;flex:1;font-family:DM Sans,sans-serif" oninput="renderSL()"/>
+      </div>
+      <div style="background:var(--or);border-radius:14px;padding:11px;cursor:pointer;display:flex;align-items:center" onclick="showOvl('filter-ovl')"><span>&#9881;</span></div>
+    </div>
+  </div>
+  <div style="padding:8px 20px;overflow-x:auto;display:flex;gap:6px;flex-shrink:0;scrollbar-width:none" id="search-chips">
+    <div class="chip on" data-cat="all" onclick="selChip(this,'search')">Semua</div>
+    <div class="chip" data-cat="kamera" onclick="selChip(this,'search')">&#128247; Kamera</div>
+    <div class="chip" data-cat="drone" onclick="selChip(this,'search')">&#128641; Drone</div>
+    <div class="chip" data-cat="outdoor" onclick="selChip(this,'search')">&#9978; Outdoor</div>
+    <div class="chip" data-cat="gaming" onclick="selChip(this,'search')">&#127918; Gaming</div>
+    <div class="chip" data-cat="alat" onclick="selChip(this,'search')">&#128295; Alat</div>
+  </div>
+  <div class="scr" style="padding:10px 20px">
+    <div style="font-size:12px;color:#94A3B8;font-weight:600;margin-bottom:10px" id="s-count"></div>
+    <div id="search-list"></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ni-ic">&#127968;</div><div class="ni-lb">Beranda</div></div>
+    <div class="ni on"><div class="ni-ic">&#128269;</div><div class="ni-lb" style="color:var(--or)">Cari</div></div>
+    <div class="nplus" onclick="go('add')">+</div>
+    <div class="ni" onclick="go('orders')"><div class="ni-ic">&#128203;</div><div class="ni-lb">Pesanan</div></div>
+    <div class="ni" onclick="go('profile')"><div class="ni-ic">&#128100;</div><div class="ni-lb">Profil</div></div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="sc" id="sc-detail">
+  <div style="flex:1;overflow-y:auto">
+    <div style="position:relative">
+      <img id="d-img" src="" style="width:100%;height:240px;object-fit:cover;display:block"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,transparent 50%)"></div>
+      <div style="position:absolute;top:50px;left:14px;width:38px;height:38px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800;font-size:16px" onclick="go('search')">&#8592;</div>
+      <div id="fav-btn" style="position:absolute;top:50px;right:14px;width:38px;height:38px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px" onclick="toggleFav()">&#129293;</div>
+    </div>
+    <div style="padding:16px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800;color:var(--tx);flex:1;line-height:1.2" id="d-name"></div>
+        <div style="text-align:right;margin-left:10px"><div style="font-size:18px;font-weight:800;color:var(--or)" id="d-price"></div><div style="font-size:11px;color:#94A3B8">/hari</div></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+        <div style="color:#F59E0B;font-size:13px;font-weight:700" id="d-rating"></div>
+        <div style="font-size:13px;color:#64748B" id="d-loc"></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" id="d-badges"></div>
+      <div class="dv"></div>
+      <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:8px">Deskripsi</div>
+      <div style="font-size:13px;color:#64748B;line-height:1.7;margin-bottom:14px" id="d-desc"></div>
+      <div class="dv"></div>
+      <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:10px">Pemilik Barang</div>
+      <div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:14px" onclick="go('chat')">
+        <div class="avt" style="width:46px;height:46px;font-size:18px">R</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:700">Revido Reynendra</div><div style="color:#F59E0B;font-size:12px;margin-top:2px">&#9733; 4.9 &nbsp;<span style="color:var(--gn);font-weight:700">Trusted Lister</span></div></div>
+        <span class="bg">98% Respons</span>
+      </div>
+      <div class="dv"></div>
+      <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:10px">Pilihan Harga</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px" id="d-prices"></div>
+      <div class="dv"></div>
+      <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:10px">Ulasan (24)</div>
+      <div class="card" style="cursor:default;margin-bottom:10px">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div class="avt" style="width:34px;height:34px;font-size:13px;background:#8B5CF6">B</div><div><div style="font-size:13px;font-weight:700">Budi Santoso</div><div style="color:#F59E0B;font-size:11px">&#9733;&#9733;&#9733;&#9733;&#9733; 2 hari lalu</div></div></div>
+        <div style="font-size:13px;color:#64748B">Barang sangat baik, lister responsif dan ramah. Sangat direkomendasikan!</div>
+      </div>
+      <div class="card" style="cursor:default;margin-bottom:20px">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div class="avt" style="width:34px;height:34px;font-size:13px;background:#EC4899">A</div><div><div style="font-size:13px;font-weight:700">Ani Wijaya</div><div style="color:#F59E0B;font-size:11px">&#9733;&#9733;&#9733;&#9733;&#9734; 1 minggu lalu</div></div></div>
+        <div style="font-size:13px;color:#64748B">Pengalaman sewa menyenangkan. Barang sesuai foto, kondisi prima.</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:12px 20px;background:#fff;border-top:1px solid var(--bd);display:flex;gap:10px;flex-shrink:0">
+    <button class="bs" style="flex:1;padding:12px" onclick="go('chat')">&#128172; Chat</button>
+    <button class="bp" style="flex:2;padding:12px" onclick="go('checkout')">Sewa Sekarang</button>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="sc" id="sc-chat">
+  <div class="sb wh"><span class="sbt b">9:41</span><div class="sbi"><div class="sd b"></div><div class="sd b"></div><div class="sd b"></div></div></div>
+  <div style="padding:10px 16px;border-bottom:1px solid var(--bd);background:#fff;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="font-size:20px;cursor:pointer;color:var(--or);font-weight:700" onclick="go('detail')">&#8592;</div>
+      <div class="avt" style="width:38px;height:38px;font-size:14px">R</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:700">Revido Reynendra</div><div style="font-size:11px;color:var(--gn);font-weight:600">&#9679; Online sekarang</div></div>
+      <div style="cursor:pointer;font-size:18px" onclick="t('Info lister')">&#8505;</div>
+    </div>
+  </div>
+  <div style="background:var(--lt);border-bottom:1px solid var(--bd);padding:10px 14px;flex-shrink:0">
+    <div style="display:flex;gap:10px;align-items:center">
+      <img id="chat-item-img" src="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0"/>
+      <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--tx)" id="chat-item-name">Sony A7III</div><div style="font-size:12px;color:var(--or);font-weight:700" id="chat-item-price">Rp 150.000/hari</div></div>
+      <button class="bp" style="width:auto;padding:8px 14px;font-size:12px" onclick="go('checkout')">Sewa</button>
+    </div>
+  </div>
+  <div class="scr" style="background:#F8FAFC" id="chat-msgs">
+    <div id="chat-wrap" style="padding:12px 14px;display:flex;flex-direction:column;gap:0">
+      <div style="text-align:center;font-size:11px;color:#94A3B8;margin:6px 0">Hari ini, 09:41</div>
+      <div class="msg recv">Halo! Apakah barangnya masih tersedia untuk tanggal 26-29 April?</div>
+      <div class="msg-t">09:41</div>
+      <div class="msg sent">Halo kak! Ya masih tersedia. Mau ambil sendiri atau dikirim?</div>
+      <div class="msg-t r">09:42</div>
+      <div class="msg recv">Ambil sendiri aja. Bisa jam berapa?</div>
+      <div class="msg-t">09:43</div>
+      <div class="msg sent">Bisa jam 9 pagi kak. Kondisi barang sangat baik, ada lensa kit dan 2 baterai ekstra &#128522;</div>
+      <div class="msg-t r">09:44</div>
+      <div class="msg recv">Oke siap! Langsung booking ya &#128591;</div>
+      <div class="msg-t">09:45</div>
+    </div>
+  </div>
+  <div style="padding:10px 14px;background:#fff;border-top:1px solid var(--bd);flex-shrink:0">
+    <div style="display:flex;gap:8px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none">
+      <div class="chip" style="font-size:11px;padding:5px 12px" onclick="sendMsg('Oke siap!')">Oke siap!</div>
+      <div class="chip" style="font-size:11px;padding:5px 12px" onclick="sendMsg('Berapa depositnya?')">Tanya deposit</div>
+      <div class="chip" style="font-size:11px;padding:5px 12px" onclick="sendMsg('Ada aksesoris tambahan?')">Tanya aksesoris</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div style="flex:1;background:var(--lt);border:1.5px solid var(--bd);border-radius:20px;padding:10px 16px;display:flex;align-items:center;gap:8px">
+        <input id="chat-inp" placeholder="Ketik pesan..." style="border:none;background:transparent;font-size:14px;outline:none;flex:1;font-family:DM Sans,sans-serif" onkeypress="if(event.key==='Enter')sendChatMsg()"/>
+      </div>
+      <div style="width:44px;height:44px;background:var(--or);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;box-shadow:0 4px 12px rgba(255,107,53,.4)" onclick="sendChatMsg()">&#10148;</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="sc" id="sc-checkout">
+  <div class="sb wh"><span class="sbt b">9:41</span><div class="sbi"><div class="sd b"></div><div class="sd b"></div><div class="sd b"></div></div></div>
+  <div class="hdr">
+    <div class="back" onclick="go('detail')">&#8592; Kembali</div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800;color:var(--tx)">Checkout</div>
+  </div>
+  <div class="scr" style="padding:16px 20px">
+    <div class="card" style="display:flex;gap:12px;margin-bottom:14px;cursor:default">
+      <img id="co-img" src="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;flex-shrink:0"/>
+      <div><div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800" id="co-name"></div><div style="font-size:14px;font-weight:700;color:var(--or)" id="co-price"></div></div>
+    </div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:10px">Pilih Tanggal Sewa</div>
+    <div style="background:var(--lt);border-radius:16px;padding:14px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)" onclick="prevM()">&#8249;</div>
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:14px;font-weight:800;color:var(--tx)" id="cal-title"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)" onclick="nextM()">&#8250;</div>
+      </div>
+      <div class="cal-grid"><div class="cday">Min</div><div class="cday">Sen</div><div class="cday">Sel</div><div class="cday">Rab</div><div class="cday">Kam</div><div class="cday">Jum</div><div class="cday">Sab</div></div>
+      <div class="cal-grid" id="cal-cells" style="margin-top:4px"></div>
+      <div style="display:flex;margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)">
+        <div style="flex:1;text-align:center"><div style="font-size:11px;color:#94A3B8;font-weight:600;margin-bottom:2px">Mulai</div><div style="font-size:12px;font-weight:700;color:var(--or)" id="c-start">Pilih</div></div>
+        <div style="width:1px;background:var(--bd)"></div>
+        <div style="flex:1;text-align:center"><div style="font-size:11px;color:#94A3B8;font-weight:600;margin-bottom:2px">Selesai</div><div style="font-size:12px;font-weight:700;color:var(--or)" id="c-end">Pilih</div></div>
+        <div style="width:1px;background:var(--bd)"></div>
+        <div style="flex:1;text-align:center"><div style="font-size:11px;color:#94A3B8;font-weight:600;margin-bottom:2px">Durasi</div><div style="font-size:12px;font-weight:700;color:var(--tx)" id="c-dur">&#8212;</div></div>
+      </div>
+    </div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:10px">Pengambilan</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <div class="card" id="pk-self" style="text-align:center;border-color:var(--or)" onclick="selPU('self')"><div style="font-size:22px;margin-bottom:4px">&#128694;</div><div style="font-size:12px;font-weight:700;color:var(--or)">Ambil Sendiri</div><div style="font-size:11px;color:#94A3B8;margin-top:2px">Gratis</div></div>
+      <div class="card" id="pk-send" style="text-align:center" onclick="selPU('send')"><div style="font-size:22px;margin-bottom:4px">&#128666;</div><div style="font-size:12px;font-weight:700;color:#94A3B8">GoSend</div><div style="font-size:11px;color:#94A3B8;margin-top:2px">~Rp 15.000</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#F0FDF4;border-radius:14px;margin-bottom:14px">
+      <div><div style="font-size:14px;font-weight:700;color:#15803D">&#128737; Asuransi Barang</div><div style="font-size:11px;color:#64748B;margin-top:2px">+5% dari nilai sewa</div></div>
+      <div class="tog on" id="ins-tog" onclick="this.classList.toggle('on');calcT()"><div class="tog-t"></div></div>
+    </div>
+    <div class="card" style="background:var(--lt);border:none;cursor:default;margin-bottom:14px">
+      <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:12px">Ringkasan Biaya</div>
+      <div id="sum-rows"></div>
+      <div class="dv" style="margin:10px 0"></div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800"><span>Total</span><span style="color:var(--or)" id="sum-total">Rp 0</span></div>
+    </div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:15px;font-weight:800;margin-bottom:10px">Metode Pembayaran</div>
+    <div class="card" id="pay-card" style="display:flex;justify-content:space-between;align-items:center" onclick="showOvl('pay-ovl')">
+      <div style="display:flex;align-items:center;gap:10px" id="pay-display">
+        <div style="width:40px;height:40px;background:#00AED6;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff">G</div>
+        <div><div style="font-size:14px;font-weight:700">GoPay</div><div style="font-size:12px;color:#64748B">Saldo: Rp 1.200.000</div></div>
+      </div>
+      <span style="color:#94A3B8;font-size:18px">&#8250;</span>
+    </div>
+    <div style="font-size:11px;color:#94A3B8;text-align:center;margin:10px 0">&#128274; Dana aman dalam sistem escrow PakaiAja</div>
+  </div>
+  <div style="padding:12px 20px;background:#fff;border-top:1px solid var(--bd);flex-shrink:0">
+    <button class="bp" id="pay-btn" onclick="doCheckout()">Konfirmasi &amp; Bayar</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="sc" id="sc-success" style="background:#fff;align-items:center;justify-content:center;text-align:center">
+  <div style="padding:40px 24px">
+    <div style="width:110px;height:110px;background:#DCFCE7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;margin:0 auto 24px;box-shadow:0 16px 40px rgba(16,185,129,.25)">&#9989;</div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:26px;font-weight:800;color:var(--tx);margin-bottom:8px">Pembayaran Berhasil!</div>
+    <div style="font-size:14px;color:#64748B;margin-bottom:4px" id="suc-amt"></div>
+    <div style="font-size:12px;color:#94A3B8;margin-bottom:28px" id="suc-oid"></div>
+    <div class="card" style="text-align:left;margin-bottom:24px;cursor:default">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+        <img id="suc-img" src="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0"/>
+        <div><div style="font-size:14px;font-weight:700" id="suc-name"></div><div style="font-size:12px;color:#64748B;margin-top:2px" id="suc-dates"></div></div>
+      </div>
+      <div style="background:#F0FDF4;border-radius:10px;padding:10px 12px;font-size:12px;color:#15803D;font-weight:600">&#128737; Asuransi aktif &middot; Escrow terlindungi</div>
+    </div>
+    <button class="bp" style="margin-bottom:10px" onclick="go('orders')">Lihat Pesanan Saya</button>
+    <button class="bs" onclick="go('home')">Kembali ke Beranda</button>
+  </div>
+</div>
+
+<!-- ADD LISTING -->
+<div class="sc" id="sc-add">
+  <div class="sb wh"><span class="sbt b">9:41</span><div class="sbi"><div class="sd b"></div><div class="sd b"></div><div class="sd b"></div></div></div>
+  <div class="hdr">
+    <div class="back" onclick="go('home')">&#8592; Kembali</div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800;color:var(--tx)">Pasang Iklan Sewa</div>
+  </div>
+  <div class="stbar">
+    <div class="stt on" id="st1" onclick="gotoStep(1)"><div class="stlb">1. Info Barang</div></div>
+    <div class="stt" id="st2" onclick="gotoStep(2)"><div class="stlb">2. Harga</div></div>
+    <div class="stt" id="st3" onclick="gotoStep(3)"><div class="stlb">3. Lokasi</div></div>
+  </div>
+  <div class="scr" style="padding:16px 20px" id="add-c"></div>
+  <div style="padding:12px 20px;background:#fff;border-top:1px solid var(--bd);flex-shrink:0" id="add-f"></div>
+</div>
+
+<!-- MY LISTINGS -->
+<div class="sc" id="sc-mylist">
+  <div class="sb dk"><span class="sbt w">9:41</span><div class="sbi"><div class="sd w"></div><div class="sd w"></div><div class="sd w"></div></div></div>
+  <div style="background:var(--nv);padding:14px 20px 18px;flex-shrink:0">
+    <div class="back" style="color:#64748B;margin-bottom:8px" onclick="go('profile')">&#8592; Profil</div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800;color:#fff">Iklan Saya</div>
+    <div style="font-size:13px;color:#64748B;margin-top:4px" id="ml-count"></div>
+  </div>
+  <div class="scr" style="padding:16px 20px" id="ml-grid"></div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ni-ic">&#127968;</div><div class="ni-lb">Beranda</div></div>
+    <div class="ni" onclick="go('search')"><div class="ni-ic">&#128269;</div><div class="ni-lb">Cari</div></div>
+    <div class="nplus" onclick="go('add')">+</div>
+    <div class="ni" onclick="go('orders')"><div class="ni-ic">&#128203;</div><div class="ni-lb">Pesanan</div></div>
+    <div class="ni on" onclick="go('profile')"><div class="ni-ic">&#128100;</div><div class="ni-lb" style="color:var(--or)">Profil</div></div>
+  </div>
+</div>
+
+<!-- ORDERS -->
+<div class="sc" id="sc-orders">
+  <div class="sb dk"><span class="sbt w">9:41</span><div class="sbi"><div class="sd w"></div><div class="sd w"></div><div class="sd w"></div></div></div>
+  <div style="background:var(--nv);padding:14px 20px 20px;flex-shrink:0">
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:14px">Pesanan Saya</div>
+    <div style="display:flex;background:rgba(255,255,255,.08);border-radius:14px;padding:4px">
+      <div id="ot-r" style="flex:1;text-align:center;padding:10px;border-radius:10px;background:var(--or);cursor:pointer;font-size:13px;font-weight:700;color:#fff" onclick="selOTab('r')">Sebagai Renter</div>
+      <div id="ot-l" style="flex:1;text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:rgba(255,255,255,.5)" onclick="selOTab('l')">Sebagai Lister</div>
+    </div>
+  </div>
+  <div class="scr" style="padding:16px 20px" id="orders-list"></div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ni-ic">&#127968;</div><div class="ni-lb">Beranda</div></div>
+    <div class="ni" onclick="go('search')"><div class="ni-ic">&#128269;</div><div class="ni-lb">Cari</div></div>
+    <div class="nplus" onclick="go('add')">+</div>
+    <div class="ni on"><div class="ni-ic">&#128203;</div><div class="ni-lb" style="color:var(--or)">Pesanan</div></div>
+    <div class="ni" onclick="go('profile')"><div class="ni-ic">&#128100;</div><div class="ni-lb">Profil</div></div>
+  </div>
+</div>
+
+<!-- SUBSCRIPTION -->
+<div class="sc" id="sc-sub">
+  <div class="sb wh"><span class="sbt b">9:41</span><div class="sbi"><div class="sd b"></div><div class="sd b"></div><div class="sd b"></div></div></div>
+  <div class="hdr">
+    <div class="back" onclick="go('profile')">&#8592; Kembali</div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800;color:var(--tx)">Pilih Plan</div>
+  </div>
+  <div class="scr" style="padding:16px 20px">
+    <div class="sub-card" style="background:#F8FAFC;border:2px solid var(--bd);cursor:default">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div><div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800">Free Plan</div><div style="font-size:13px;color:#64748B;margin-top:2px">Plan aktif saat ini</div></div>
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:22px;font-weight:800">Rp 0</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <div style="font-size:13px;color:#64748B">&#9989; Maks. 5 listing aktif</div>
+        <div style="font-size:13px;color:#64748B">&#9989; Maks. 2 upload/hari</div>
+        <div style="font-size:13px;color:#94A3B8">&#10060; Analytics dashboard</div>
+        <div style="font-size:13px;color:#94A3B8">&#10060; Badge Trusted Lister</div>
+        <div style="font-size:13px;color:#94A3B8">&#10060; Boost gratis/bulan</div>
+      </div>
+      <button class="bs" style="opacity:.5;cursor:default" disabled>Plan Aktif</button>
+    </div>
+    <div style="height:12px"></div>
+    <div class="sub-card" style="background:linear-gradient(135deg,var(--nv),var(--nv2));border:2px solid var(--or);cursor:default">
+      <div style="position:absolute;top:-1px;right:20px;background:var(--or);color:#fff;font-size:11px;font-weight:800;padding:4px 12px;border-radius:0 0 10px 10px">&#128293; TERPOPULER</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div><div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800;color:#fff">Paid Plan</div><div style="font-size:13px;color:#64748B;margin-top:2px">Untuk lister serius</div></div>
+        <div style="text-align:right"><div style="font-family:Plus Jakarta Sans,sans-serif;font-size:24px;font-weight:800;color:var(--or)">Rp 49rb</div><div style="font-size:11px;color:#64748B">/bulan</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+        <div style="font-size:13px;color:#E0F2FE">&#9989; Listing &amp; upload <strong style="color:#fff">UNLIMITED</strong></div>
+        <div style="font-size:13px;color:#E0F2FE">&#9989; Analytics dashboard lengkap</div>
+        <div style="font-size:13px;color:#E0F2FE">&#9989; Badge Trusted Lister otomatis</div>
+        <div style="font-size:13px;color:#E0F2FE">&#9989; <strong style="color:#fff">2x Boost gratis</strong>/bulan</div>
+        <div style="font-size:13px;color:#E0F2FE">&#9989; Prioritas customer service</div>
+        <div style="font-size:13px;color:#E0F2FE">&#9989; Tampil lebih tinggi di pencarian</div>
+      </div>
+      <button class="bp" style="background:var(--or)" onclick="doSubscribe()">Mulai Paid Plan &mdash; Rp 49.000/bln</button>
+      <div style="text-align:center;font-size:12px;color:#64748B;margin-top:8px">Coba gratis 7 hari &middot; Batal kapan saja</div>
+    </div>
+    <div style="height:12px"></div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:16px;font-weight:800;color:var(--tx);margin-bottom:10px">&#9889; Boost Listing</div>
+    <div class="card" style="cursor:default;background:linear-gradient(135deg,#FFF7F0,#FEF3C7)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div><div style="font-family:Plus Jakarta Sans,sans-serif;font-size:16px;font-weight:800">&#9889; Boost Listing</div><div style="font-size:13px;color:#64748B;margin-top:2px">Tampil di posisi teratas 3 hari</div></div>
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800;color:var(--or)">Rp 15rb</div>
+      </div>
+      <div style="font-size:13px;color:#64748B;margin-bottom:14px">&#128200; Terbukti 3-5x lebih banyak views &middot; &#9203; Durasi 3 hari</div>
+      <button class="bp" onclick="t('Pilih listing yang ingin di-boost!')">Beli Boost Rp 15.000</button>
+    </div>
+    <div style="background:#F0FDF4;border-radius:14px;padding:14px;margin:12px 0 20px">
+      <div style="font-size:13px;font-weight:700;color:#15803D;margin-bottom:6px">&#128176; Estimasi Penghasilan Lister</div>
+      <div style="font-size:12px;color:#64748B;line-height:1.7">Kamera Rp 150rb/hr x 10 hari = <strong style="color:#15803D">Rp 1.500.000/bln</strong><br>Setelah Paid Plan Rp 49rb = <strong style="color:#15803D">Rp 1.451.000 bersih</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="sc" id="sc-profile">
+  <div class="sb dk"><span class="sbt w">9:41</span><div class="sbi"><div class="sd w"></div><div class="sd w"></div><div class="sd w"></div></div></div>
+  <div style="background:var(--nv);padding:20px 20px 24px;flex-shrink:0">
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:18px">
+      <div class="avt" style="width:68px;height:68px;font-size:26px;border:3px solid rgba(255,255,255,.2);cursor:pointer" onclick="t('Edit foto profil')">R</div>
+      <div style="flex:1">
+        <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:6px">Revido Reynendra</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="bg" style="font-size:10px">&#10003; KTP Verified</span>
+          <span id="plan-badge" class="bo" style="font-size:10px">Free Plan</span>
+        </div>
+      </div>
+      <div style="width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="t('Edit profil')">&#9998;</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="stat" onclick="go('orders')"><div class="stat-v" id="p-rented">0</div><div class="stat-l">Disewa</div></div>
+      <div class="stat" onclick="go('mylist')"><div class="stat-v" id="p-listed">0</div><div class="stat-l">Iklan Aktif</div></div>
+      <div class="stat" onclick="t('Lihat ulasan')"><div class="stat-v" style="color:#F59E0B">4.9&#9733;</div><div class="stat-l">Rating</div></div>
+    </div>
+  </div>
+  <div class="scr" style="padding:16px 20px">
+    <div class="slb">Akun</div>
+    <div class="card" style="margin-bottom:8px" onclick="t('Edit profil')"><div class="mr"><span class="mr-l">&#128100; Edit Profil</span><span style="color:#94A3B8">&#8250;</span></div></div>
+    <div class="card" style="margin-bottom:8px" onclick="t('KTP terverifikasi!')"><div class="mr"><span class="mr-l">&#129435; Verifikasi KTP</span><span class="bg" style="font-size:10px">Verified</span></div></div>
+    <div class="card" style="margin-bottom:8px" onclick="showOvl('pay-ovl')"><div class="mr"><span class="mr-l">&#128179; Metode Pembayaran</span><span style="color:#94A3B8">&#8250;</span></div></div>
+    <div class="slb">Lister</div>
+    <div class="card" style="margin-bottom:8px" onclick="go('mylist')"><div class="mr"><span class="mr-l" style="color:var(--or);font-weight:700">&#128230; Iklan Saya</span><span style="color:var(--or)">&#8250;</span></div></div>
+    <div class="card" style="margin-bottom:8px" onclick="go('add')"><div class="mr"><span class="mr-l" style="color:var(--or);font-weight:700">&#10133; Pasang Iklan Baru</span><span style="color:var(--or)">&#8250;</span></div></div>
+    <div class="card" style="margin-bottom:8px" onclick="go('sub')"><div class="mr"><span class="mr-l">&#128081; Upgrade ke Paid Plan</span><span class="bpu" style="font-size:10px">Rp 49rb/bln</span></div></div>
+    <div class="slb">Lainnya</div>
+    <div class="card" style="margin-bottom:8px" onclick="t('Bantuan dan FAQ')"><div class="mr"><span class="mr-l">&#10067; Bantuan &amp; FAQ</span><span style="color:#94A3B8">&#8250;</span></div></div>
+    <div class="card" style="margin-bottom:8px" onclick="go('sub')"><div class="mr"><span class="mr-l">&#128081; Paket &amp; Langganan</span><span style="color:#94A3B8">&#8250;</span></div></div>
+    <div class="card" style="margin-bottom:8px;border-color:#FEE2E2" onclick="t('Sampai jumpa!')"><div style="font-size:14px;font-weight:700;color:#DC2626">&#128682; Keluar</div></div>
+    <div style="height:10px"></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ni-ic">&#127968;</div><div class="ni-lb">Beranda</div></div>
+    <div class="ni" onclick="go('search')"><div class="ni-ic">&#128269;</div><div class="ni-lb">Cari</div></div>
+    <div class="nplus" onclick="go('add')">+</div>
+    <div class="ni" onclick="go('orders')"><div class="ni-ic">&#128203;</div><div class="ni-lb">Pesanan</div></div>
+    <div class="ni on"><div class="ni-ic">&#128100;</div><div class="ni-lb" style="color:var(--or)">Profil</div></div>
+  </div>
+</div>
+
+<!-- OVERLAYS -->
+<div class="ovl" id="filter-ovl" onclick="hideOvl('filter-ovl')">
+  <div class="bsh" onclick="event.stopPropagation()">
+    <div class="bsh-h"></div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800;margin-bottom:16px">Filter &amp; Urutkan</div>
+    <div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:8px">Urutkan</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+      <div class="chip on" onclick="this.parentElement.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});this.classList.add('on')">&#128205; Terdekat</div>
+      <div class="chip" onclick="this.parentElement.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});this.classList.add('on')">&#128176; Termurah</div>
+      <div class="chip" onclick="this.parentElement.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});this.classList.add('on')">&#11088; Rating</div>
+      <div class="chip" onclick="this.parentElement.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});this.classList.add('on')">&#127381; Terbaru</div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Jarak: <span id="dist-v" style="color:var(--or)">10 km</span></div>
+    <input type="range" min="1" max="30" value="10" style="width:100%;accent-color:var(--or);margin-bottom:14px" oninput="document.getElementById('dist-v').textContent=this.value+' km'"/>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div><div style="font-size:14px;font-weight:700">Trusted Lister Only</div><div style="font-size:12px;color:#64748B">Tampilkan terverifikasi saja</div></div>
+      <div class="tog" onclick="this.classList.toggle('on')"><div class="tog-t"></div></div>
+    </div>
+    <button class="bp" onclick="hideOvl('filter-ovl');t('Filter diterapkan!')">Terapkan</button>
+    <button class="bs" style="margin-top:8px" onclick="hideOvl('filter-ovl')">Reset</button>
+  </div>
+</div>
+
+<div class="ovl" id="pay-ovl" onclick="hideOvl('pay-ovl')">
+  <div class="bsh" onclick="event.stopPropagation()">
+    <div class="bsh-h"></div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800;margin-bottom:14px">Pilih Pembayaran</div>
+    <div class="card" id="pm-gopay" style="display:flex;align-items:center;gap:12px;margin-bottom:8px;border-color:var(--or)" onclick="selPM('gopay','G','#00AED6','GoPay','Saldo: Rp 1.200.000')">
+      <div style="width:44px;height:44px;background:#00AED6;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff">G</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:700">GoPay</div><div style="font-size:12px;color:#64748B">Saldo: Rp 1.200.000</div></div>
+      <span id="ck-gopay" style="color:var(--or);font-size:20px;font-weight:700">&#10003;</span>
+    </div>
+    <div class="card" id="pm-ovo" style="display:flex;align-items:center;gap:12px;margin-bottom:8px" onclick="selPM('ovo','O','#4C3494','OVO','Saldo: Rp 500.000')">
+      <div style="width:44px;height:44px;background:#4C3494;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff">O</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:700">OVO</div><div style="font-size:12px;color:#64748B">Saldo: Rp 500.000</div></div>
+      <span id="ck-ovo" style="display:none;color:var(--or);font-size:20px;font-weight:700">&#10003;</span>
+    </div>
+    <div class="card" id="pm-dana" style="display:flex;align-items:center;gap:12px;margin-bottom:8px" onclick="selPM('dana','D','#118EEA','Dana','Saldo: Rp 350.000')">
+      <div style="width:44px;height:44px;background:#118EEA;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff">D</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:700">Dana</div><div style="font-size:12px;color:#64748B">Saldo: Rp 350.000</div></div>
+      <span id="ck-dana" style="display:none;color:var(--or);font-size:20px;font-weight:700">&#10003;</span>
+    </div>
+    <div class="card" id="pm-qris" style="display:flex;align-items:center;gap:12px" onclick="selPM('qris','Q','#FF6B35','QRIS','Scan QR Code')">
+      <div style="width:44px;height:44px;background:#FF6B35;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff">Q</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:700">QRIS</div><div style="font-size:12px;color:#64748B">Scan QR Code</div></div>
+      <span id="ck-qris" style="display:none;color:var(--or);font-size:20px;font-weight:700">&#10003;</span>
+    </div>
+  </div>
+</div>
+
+<div class="ovl" id="qris-ovl" onclick="hideOvl('qris-ovl')">
+  <div class="bsh" style="text-align:center" onclick="event.stopPropagation()">
+    <div class="bsh-h"></div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800;margin-bottom:4px">Scan QRIS</div>
+    <div style="font-size:13px;color:#64748B;margin-bottom:16px">Scan dengan aplikasi bank atau e-wallet apapun</div>
+    <div style="background:#fff;border:3px solid var(--nv);border-radius:16px;padding:16px;display:inline-block;margin-bottom:12px">
+      <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="160" fill="white"/>
+        <rect x="10" y="10" width="50" height="50" fill="#0C1A2E" rx="4"/><rect x="15" y="15" width="40" height="40" fill="white" rx="2"/><rect x="20" y="20" width="30" height="30" fill="#0C1A2E" rx="2"/>
+        <rect x="100" y="10" width="50" height="50" fill="#0C1A2E" rx="4"/><rect x="105" y="15" width="40" height="40" fill="white" rx="2"/><rect x="110" y="20" width="30" height="30" fill="#0C1A2E" rx="2"/>
+        <rect x="10" y="100" width="50" height="50" fill="#0C1A2E" rx="4"/><rect x="15" y="105" width="40" height="40" fill="white" rx="2"/><rect x="20" y="110" width="30" height="30" fill="#0C1A2E" rx="2"/>
+        <rect x="70" y="10" width="8" height="8" fill="#0C1A2E"/><rect x="82" y="10" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="70" y="22" width="8" height="8" fill="#0C1A2E"/><rect x="82" y="34" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="70" y="46" width="8" height="8" fill="#0C1A2E"/><rect x="82" y="46" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="10" y="70" width="8" height="8" fill="#0C1A2E"/><rect x="22" y="70" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="46" y="70" width="8" height="8" fill="#0C1A2E"/><rect x="58" y="70" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="70" y="70" width="8" height="8" fill="#0C1A2E"/><rect x="94" y="70" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="118" y="70" width="8" height="8" fill="#0C1A2E"/><rect x="130" y="70" width="8" height="8" fill="#0C1A2E"/><rect x="142" y="70" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="10" y="82" width="8" height="8" fill="#0C1A2E"/><rect x="34" y="82" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="70" y="82" width="8" height="8" fill="#0C1A2E"/><rect x="94" y="82" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="106" y="82" width="8" height="8" fill="#0C1A2E"/><rect x="130" y="82" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="82" y="94" width="8" height="8" fill="#0C1A2E"/><rect x="106" y="94" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="70" y="106" width="8" height="8" fill="#0C1A2E"/><rect x="94" y="106" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="118" y="118" width="8" height="8" fill="#0C1A2E"/><rect x="82" y="130" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="94" y="142" width="8" height="8" fill="#0C1A2E"/><rect x="142" y="142" width="8" height="8" fill="#0C1A2E"/>
+        <rect x="63" y="63" width="34" height="34" fill="white"/><rect x="67" y="67" width="26" height="26" fill="#FF6B35" rx="4"/>
+        <text x="80" y="85" text-anchor="middle" font-size="9" font-weight="800" fill="white">QRIS</text>
+      </svg>
+    </div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:16px;font-weight:800;color:var(--tx);margin-bottom:4px" id="qris-amt">Rp 486.650</div>
+    <div style="font-size:12px;color:#64748B;margin-bottom:6px" id="qris-merch">PakaiAja</div>
+    <div style="background:#F0FDF4;border-radius:10px;padding:8px;margin-bottom:12px;font-size:12px;color:#15803D;font-weight:600">&#10003; MDR 0.7% sudah termasuk</div>
+    <div style="font-size:12px;color:#64748B;margin-bottom:14px">Berlaku selama <span style="color:var(--or);font-weight:700" id="qris-timer">10:00</span></div>
+    <button class="bp" onclick="hideOvl('qris-ovl');finalizeOrder()">&#10003; Konfirmasi Pembayaran</button>
+    <button class="bs" style="margin-top:8px" onclick="hideOvl('qris-ovl')">Batal</button>
+  </div>
+</div>
+
+<div class="ovl" id="rev-ovl" onclick="hideOvl('rev-ovl')">
+  <div class="bsh" onclick="event.stopPropagation()">
+    <div class="bsh-h"></div>
+    <div style="font-family:Plus Jakarta Sans,sans-serif;font-size:18px;font-weight:800;margin-bottom:4px">Beri Ulasan</div>
+    <div style="font-size:13px;color:#64748B;margin-bottom:16px" id="rev-for"></div>
+    <div style="text-align:center;margin-bottom:14px">
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px" id="rev-stars">
+        <span style="font-size:28px;cursor:pointer" onclick="setRating(1)">&#11088;</span>
+        <span style="font-size:28px;cursor:pointer" onclick="setRating(2)">&#11088;</span>
+        <span style="font-size:28px;cursor:pointer" onclick="setRating(3)">&#11088;</span>
+        <span style="font-size:28px;cursor:pointer" onclick="setRating(4)">&#11088;</span>
+        <span style="font-size:28px;cursor:pointer" onclick="setRating(5)">&#11088;</span>
+      </div>
+      <div style="font-size:13px;color:var(--or);font-weight:700" id="rev-lbl">Luar Biasa!</div>
+    </div>
+    <textarea class="inp" rows="3" placeholder="Ceritakan pengalamanmu..." id="rev-txt"></textarea>
+    <button class="bp" style="margin-top:10px" onclick="submitRev()">Kirim Ulasan</button>
+  </div>
+</div>
+
+</div>
+<script>
+// FIXED JS - No nested quotes in template literals
+const CATALOG=[
+  {id:1,name:'Sony A7III Mirrorless',cat:'kamera',price:150000,weekly:750000,monthly:2500000,rating:4.8,reviews:24,dist:'1.2',img:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80',available:true,desc:'Kamera mirrorless Sony A7III kondisi sangat baik. Cocok untuk portrait, landscape dan video. Lensa kit 28-70mm, charger dan 2 baterai ekstra.',badges:['Full Frame','Lensa Tersedia','2 Baterai']},
+  {id:2,name:'DJI Mini 3 Pro',cat:'drone',price:250000,weekly:1200000,monthly:4000000,rating:4.9,reviews:18,dist:'2.3',img:'https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=400&q=80',available:true,desc:'Drone DJI Mini 3 Pro kondisi mulus. 3 baterai, remote RC2, tas. Flight time 34 menit.',badges:['3 Baterai','Case Termasuk','34 Menit']},
+  {id:3,name:'Tenda Camping 4 Orang',cat:'outdoor',price:80000,weekly:400000,monthly:1200000,rating:4.7,reviews:32,dist:'0.8',img:'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&q=80',available:false,desc:'Tenda dome 4 orang waterproof. Matras dan sleeping bag 2 pcs termasuk.',badges:['4 Orang','Waterproof','Set Lengkap']},
+  {id:4,name:'PS5 + 2 Controller',cat:'gaming',price:100000,weekly:500000,monthly:1800000,rating:4.6,reviews:41,dist:'3.1',img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=400&q=80',available:true,desc:'PS5 disc edition + 2 DualSense. Game sudah terinstall.',badges:['2 Controller','Game Ready','Disc Edition']},
+  {id:5,name:'Bor Bosch Professional',cat:'alat',price:45000,weekly:200000,monthly:600000,rating:4.8,reviews:15,dist:'0.5',img:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&q=80',available:true,desc:'Bor Bosch GSB 18V. 2 baterai, charger, set mata bor 20 pcs.',badges:['Cordless 18V','2 Baterai','Set Mata Bor']},
+  {id:6,name:'GoPro Hero 11 Black',cat:'kamera',price:120000,weekly:550000,monthly:1800000,rating:4.7,reviews:22,dist:'1.9',img:'https://images.unsplash.com/photo-1585282263861-f55e341878f8?w=400&q=80',available:true,desc:'GoPro Hero 11 kondisi sangat baik. 3 baterai, mount set, case underwater, microSD 128GB.',badges:['Waterproof 10m','3 Baterai','Aksesoris Lengkap']},
+  {id:7,name:'DJI Mavic 3 Classic',cat:'drone',price:350000,weekly:1500000,monthly:5000000,rating:4.9,reviews:12,dist:'4.2',img:'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=400&q=80',available:true,desc:'DJI Mavic 3 Classic kamera Hasselblad. Video 5.1K, flight time 46 menit.',badges:['Hasselblad','5.1K Video','46 Menit']},
+  {id:8,name:'Carrier Hiking 60L',cat:'outdoor',price:35000,weekly:150000,monthly:450000,rating:4.5,reviews:28,dist:'1.3',img:'https://images.unsplash.com/photo-1553456558-aff63285bdd1?w=400&q=80',available:true,desc:'Carrier Deuter 60+10L. Rain cover dan framepack included.',badges:['60+10 Liter','Rain Cover','Ergonomis']},
+  {id:9,name:'Nintendo Switch OLED',cat:'gaming',price:75000,weekly:350000,monthly:1100000,rating:4.7,reviews:35,dist:'2.7',img:'https://images.unsplash.com/photo-1617096200347-cb04ae810b1d?w=400&q=80',available:true,desc:'Nintendo Switch OLED 7 inci. 5 game kartu, akses Nintendo Online.',badges:['OLED 7 inci','5 Game Cards','Online Access']},
+  {id:10,name:'Mesin Jahit Singer',cat:'alat',price:50000,weekly:220000,monthly:650000,rating:4.6,reviews:19,dist:'1.6',img:'https://images.unsplash.com/photo-1558171813-3d8e4a0d48b2?w=400&q=80',available:false,desc:'Singer Heavy Duty 4423. Dikalibrasi rutin. Benang tersedia.',badges:['Heavy Duty','Dikalibrasi','Aksesoris Ada']},
+];
+const PHOTOS=['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&q=80','https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=200&q=80','https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=80','https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=200&q=80','https://images.unsplash.com/photo-1504148455328-c376907d081c?w=200&q=80','https://images.unsplash.com/photo-1585282263861-f55e341878f8?w=200&q=80'];
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+const S={myListings:[],orders:[{id:'PKJ-20260415-001',img:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&q=80',name:'Sony A7III',dates:'15-18 Apr 2026',dur:3,total:486650,status:'selesai'},{id:'PKJ-20260420-002',img:'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=80',name:'Tenda Camping',dates:'20-23 Apr 2026',dur:3,total:254000,status:'selesai'}],selItem:CATALOG[0],calY:2026,calM:3,selStart:null,selEnd:null,payMethod:'gopay',curStep:1,addedPhotos:[],addForm:{name:'',cat:'',cond:'Seperti Baru',desc:'',price:0,addr:'',delivery:'self'},curRating:5,isPaid:false,favs:new Set(),lastTotal:0,qT:null};
+
+function go(id){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  var el=document.getElementById('sc-'+id);
+  if(el)el.classList.add('on');
+  document.querySelectorAll('.pill').forEach(function(p){p.classList.toggle('on',p.getAttribute('onclick')==="go('"+id+"')");});
+  if(id==='home')renderHG('all');
+  if(id==='search')renderSL();
+  if(id==='mylist')renderML();
+  if(id==='orders')renderOrders('r');
+  if(id==='profile')updProfile();
+  if(id==='add'){S.curStep=1;S.addedPhotos=[];S.addForm={name:'',cat:'',cond:'Seperti Baru',desc:'',price:0,addr:'',delivery:'self'};gotoStep(1);}
+  if(id==='checkout')initCO();
+}
+function t(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on');},2500);}
+function showOvl(id){document.getElementById(id).classList.add('on');}
+function hideOvl(id){document.getElementById(id).classList.remove('on');}
+function selChip(el,mode){
+  var grp=mode==='home'?'home-chips':'search-chips';
+  document.getElementById(grp).querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  if(mode==='home')renderHG(el.getAttribute('data-cat'));
+  else renderSL();
+}
+
+function mkBadge(available,mine){
+  var out=available===false?'<span class="bo">Disewa</span>':'<span class="bg">✓ Tersedia</span>';
+  if(mine)out+='<span class="bb" style="margin-left:4px;font-size:10px">Milikku</span>';
+  return out;
+}
+
+function renderHG(cat){
+  var all=CATALOG.concat(S.myListings);
+  var list=cat==='all'?all:all.filter(function(i){return i.cat===cat;});
+  var grid=document.getElementById('home-grid');
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:#94A3B8">Tidak ada barang</div>';return;}
+  var html='';
+  list.forEach(function(item){
+    var id=item._mid||item.id;
+    html+='<div class="ic" onclick="openItem('+id+')">';
+    html+='<img src="'+item.img+'" loading="lazy" style="background:linear-gradient(135deg,#FF6B35,#F59E0B)"/>';
+    html+='<div class="ic-b">';
+    html+='<div class="ic-n">'+item.name+'</div>';
+    html+='<div class="ic-p">Rp '+item.price.toLocaleString('id')+'/hr</div>';
+    html+='<div class="ic-m"><span style="color:#F59E0B;font-size:11px;font-weight:700">&#9733; '+item.rating+'</span><span style="font-size:11px;color:#94A3B8">'+item.dist+' km</span></div>';
+    html+='<div style="margin-top:5px">'+mkBadge(item.available,item._mine)+'</div>';
+    html+='</div></div>';
+  });
+  grid.innerHTML=html;
+}
+
+function renderSL(){
+  var q=(document.getElementById('s-inp')?document.getElementById('s-inp').value:'').toLowerCase();
+  var cat=document.querySelector('#search-chips .chip.on');
+  cat=cat?cat.getAttribute('data-cat'):'all';
+  var all=CATALOG.concat(S.myListings);
+  var list=cat==='all'?all:all.filter(function(i){return i.cat===cat;});
+  if(q)list=list.filter(function(i){return i.name.toLowerCase().indexOf(q)>-1;});
+  document.getElementById('s-count').textContent=list.length+' barang ditemukan';
+  var html='';
+  list.forEach(function(item){
+    var id=item._mid||item.id;
+    html+='<div class="lc" onclick="openItem('+id+')">';
+    html+='<img src="'+item.img+'" loading="lazy" style="background:linear-gradient(135deg,#FF6B35,#F59E0B)"/>';
+    html+='<div style="flex:1;min-width:0">';
+    html+='<div style="font-weight:700;font-size:14px;color:#0F172A;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+item.name+'</div>';
+    html+='<div style="font-size:14px;font-weight:700;color:#FF6B35">Rp '+item.price.toLocaleString('id')+'/hari</div>';
+    html+='<div style="display:flex;gap:8px;align-items:center;margin-top:5px"><span style="color:#F59E0B;font-size:12px;font-weight:700">&#9733; '+item.rating+'</span><span style="font-size:11px;color:#94A3B8">&#128205; '+item.dist+' km</span></div>';
+    html+='<div style="margin-top:5px">'+mkBadge(item.available,false)+'</div>';
+    html+='</div></div>';
+  });
+  if(!html)html='<div style="text-align:center;padding:40px;color:#94A3B8"><div style="font-size:40px;margin-bottom:12px">&#128269;</div><div>Tidak ditemukan</div></div>';
+  document.getElementById('search-list').innerHTML=html;
+}
+
+function openItem(id){
+  var item=null;
+  for(var i=0;i<CATALOG.length;i++){if(CATALOG[i].id===id){item=CATALOG[i];break;}}
+  if(!item){for(var j=0;j<S.myListings.length;j++){if(S.myListings[j]._mid===id){item=S.myListings[j];break;}}}
+  if(!item)item=S.selItem;
+  S.selItem=item;
+  document.getElementById('d-img').src=item.img;
+  document.getElementById('d-name').textContent=item.name;
+  document.getElementById('d-price').textContent='Rp '+item.price.toLocaleString('id');
+  document.getElementById('d-rating').textContent='&#9733; '+item.rating+' ('+item.reviews+' ulasan)';
+  document.getElementById('d-loc').textContent='&#128205; '+item.dist+' km · Jakarta Selatan';
+  document.getElementById('d-desc').textContent=item.desc||'Barang dalam kondisi baik.';
+  var badgeHTML='';
+  if(item.badges)item.badges.forEach(function(b){badgeHTML+='<span class="bb">'+b+'</span> ';});
+  document.getElementById('d-badges').innerHTML=badgeHTML;
+  document.getElementById('d-prices').innerHTML=
+    '<div class="card" style="text-align:center;padding:10px;cursor:default"><div style="font-size:10px;color:#94A3B8;margin-bottom:4px">Per Hari</div><div style="font-size:14px;font-weight:800;color:#FF6B35">Rp '+item.price.toLocaleString('id')+'</div></div>'+
+    '<div class="card" style="text-align:center;padding:10px;cursor:default"><div style="font-size:10px;color:#94A3B8;margin-bottom:4px">Per Minggu</div><div style="font-size:14px;font-weight:800;color:#FF6B35">Rp '+(item.weekly||item.price*6).toLocaleString('id')+'</div></div>'+
+    '<div class="card" style="text-align:center;padding:10px;cursor:default"><div style="font-size:10px;color:#94A3B8;margin-bottom:4px">Per Bulan</div><div style="font-size:14px;font-weight:800;color:#FF6B35">Rp '+(item.monthly||item.price*25).toLocaleString('id')+'</div></div>';
+  document.getElementById('fav-btn').textContent=S.favs.has(item.id)?'&#10084;':'&#129293;';
+  document.getElementById('chat-item-img').src=item.img;
+  document.getElementById('chat-item-name').textContent=item.name;
+  document.getElementById('chat-item-price').textContent='Rp '+item.price.toLocaleString('id')+'/hari';
+  go('detail');
+}
+function toggleFav(){
+  var item=S.selItem;
+  if(S.favs.has(item.id)){S.favs.delete(item.id);document.getElementById('fav-btn').textContent='&#129293;';t('Dihapus dari favorit');}
+  else{S.favs.add(item.id);document.getElementById('fav-btn').textContent='&#10084;';t('❤️ Disimpan ke favorit!');}
+}
+
+function sendChatMsg(){var inp=document.getElementById('chat-inp');var m=inp.value.trim();if(!m)return;sendMsg(m);inp.value='';}
+function sendMsg(msg){
+  var wrap=document.getElementById('chat-wrap');
+  var now=new Date(),ts=now.getHours()+':'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+  var d=document.createElement('div');d.style.display='contents';
+  d.innerHTML='<div class="msg sent">'+msg+'</div><div class="msg-t r">'+ts+'</div>';
+  wrap.appendChild(d);
+  var replies=['Oke kak! Siap 😊','Tentu bisa kak!','Barang masih tersedia!','Silakan langsung booking kak 🙏','Ada yang bisa saya bantu lagi?'];
+  setTimeout(function(){
+    var d2=document.createElement('div');d2.style.display='contents';
+    d2.innerHTML='<div class="msg recv">'+replies[Math.floor(Math.random()*replies.length)]+'</div><div class="msg-t">'+ts+'</div>';
+    wrap.appendChild(d2);
+    var sc=document.getElementById('chat-msgs');if(sc)sc.scrollTop=sc.scrollHeight;
+  },800+Math.random()*600);
+  var sc=document.getElementById('chat-msgs');if(sc)sc.scrollTop=sc.scrollHeight;
+}
+
+function initCO(){
+  S.selStart=null;S.selEnd=null;
+  if(!S.selItem)S.selItem=CATALOG[0];
+  document.getElementById('co-img').src=S.selItem.img;
+  document.getElementById('co-name').textContent=S.selItem.name;
+  document.getElementById('co-price').textContent='Rp '+S.selItem.price.toLocaleString('id')+'/hari';
+  S.calY=2026;S.calM=3;
+  renderCal();calcT();
+}
+function renderCal(){
+  document.getElementById('cal-title').textContent=MN[S.calM]+' '+S.calY;
+  var first=new Date(S.calY,S.calM,1).getDay();
+  var days=new Date(S.calY,S.calM+1,0).getDate();
+  var today=new Date(2026,3,26);
+  var html='';
+  for(var i=0;i<first;i++)html+='<div></div>';
+  for(var d=1;d<=days;d++){
+    var dt=new Date(S.calY,S.calM,d);
+    var past=dt<today;
+    var s1=S.selStart&&dt.getTime()===S.selStart.getTime();
+    var s2=S.selEnd&&dt.getTime()===S.selEnd.getTime();
+    var inR=S.selStart&&S.selEnd&&dt>S.selStart&&dt<S.selEnd;
+    var tod=dt.getTime()===today.getTime();
+    var cls='ccell';
+    if(past)cls+=' dis';else if(s1||s2)cls+=' sel';else if(inR)cls+=' range';else if(tod)cls+=' tod';
+    html+='<div class="'+cls+'"'+(past?'':' onclick="pickD('+S.calY+','+S.calM+','+d+')"')+'>'+d+'</div>';
+  }
+  document.getElementById('cal-cells').innerHTML=html;
+}
+function prevM(){if(S.calM>0)S.calM--;else{S.calM=11;S.calY--;}renderCal();}
+function nextM(){if(S.calM<11)S.calM++;else{S.calM=0;S.calY++;}renderCal();}
+function fD(d){return d?d.getDate()+' '+MS[d.getMonth()]:'Pilih';}
+function pickD(y,m,d){
+  var dt=new Date(y,m,d);
+  if(!S.selStart||S.selEnd){S.selStart=dt;S.selEnd=null;}
+  else if(dt>S.selStart)S.selEnd=dt;
+  else{S.selStart=dt;S.selEnd=null;}
+  var dur=S.selStart&&S.selEnd?Math.round((S.selEnd-S.selStart)/86400000):0;
+  document.getElementById('c-start').textContent=fD(S.selStart);
+  document.getElementById('c-end').textContent=fD(S.selEnd);
+  document.getElementById('c-dur').textContent=dur?dur+' hr':'—';
+  renderCal();calcT();
+}
+function calcT(){
+  var dur=S.selStart&&S.selEnd?Math.round((S.selEnd-S.selStart)/86400000):1;
+  var p=S.selItem.price;
+  var sub=p*dur,plat=2000,svc=Math.round(sub*.02),pay=Math.round(sub*.007);
+  var ins=document.getElementById('ins-tog')&&document.getElementById('ins-tog').classList.contains('on')?Math.round(sub*.05):0;
+  var tot=sub+plat+svc+pay+ins;
+  S.lastTotal=tot;
+  var rows='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#64748B"><span>Sewa '+dur+' hr x Rp '+p.toLocaleString('id')+'</span><span>Rp '+sub.toLocaleString('id')+'</span></div>';
+  rows+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#64748B"><span>Biaya platform</span><span>Rp '+plat.toLocaleString('id')+'</span></div>';
+  rows+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#64748B"><span>Biaya layanan (2%)</span><span>Rp '+svc.toLocaleString('id')+'</span></div>';
+  rows+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#64748B"><span>Biaya pembayaran (0.7%)</span><span>Rp '+pay.toLocaleString('id')+'</span></div>';
+  if(ins)rows+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#64748B"><span>Asuransi (5%)</span><span>Rp '+ins.toLocaleString('id')+'</span></div>';
+  document.getElementById('sum-rows').innerHTML=rows;
+  document.getElementById('sum-total').textContent='Rp '+tot.toLocaleString('id');
+  document.getElementById('pay-btn').textContent='Konfirmasi & Bayar Rp '+tot.toLocaleString('id');
+}
+function selPU(v){
+  ['self','send'].forEach(function(k){
+    var el=document.getElementById('pk-'+k);
+    el.style.borderColor=k===v?'#FF6B35':'#E2E8F0';
+    el.querySelectorAll('div')[1].style.color=k===v?'#FF6B35':'#94A3B8';
+  });
+}
+function selPM(key,lbl,bg,name,sub){
+  S.payMethod=key;
+  ['gopay','ovo','dana','qris'].forEach(function(k){
+    document.getElementById('pm-'+k).style.borderColor=k===key?'#FF6B35':'#E2E8F0';
+    document.getElementById('ck-'+k).style.display=k===key?'inline':'none';
+  });
+  document.getElementById('pay-display').innerHTML='<div style="width:40px;height:40px;background:'+bg+';border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff">'+lbl+'</div><div><div style="font-size:14px;font-weight:700">'+name+'</div><div style="font-size:12px;color:#64748B">'+sub+'</div></div>';
+  hideOvl('pay-ovl');t('Dipilih: '+name);
+}
+function doCheckout(){
+  if(!S.selStart||!S.selEnd){t('Pilih tanggal sewa terlebih dahulu!');return;}
+  if(S.payMethod==='qris'){
+    document.getElementById('qris-amt').textContent='Rp '+S.lastTotal.toLocaleString('id');
+    document.getElementById('qris-merch').textContent='PakaiAja - Sewa '+S.selItem.name;
+    showOvl('qris-ovl');startQT();
+  }else finalizeOrder();
+}
+function startQT(){
+  var sec=600;clearInterval(S.qT);
+  S.qT=setInterval(function(){
+    sec--;
+    var el=document.getElementById('qris-timer');
+    if(el)el.textContent=Math.floor(sec/60)+':'+(sec%60<10?'0':'')+sec%60;
+    if(sec<=0){clearInterval(S.qT);hideOvl('qris-ovl');t('QRIS kadaluarsa, coba lagi');}
+  },1000);
+}
+function finalizeOrder(){
+  clearInterval(S.qT);hideOvl('qris-ovl');
+  var dur=Math.round((S.selEnd-S.selStart)/86400000);
+  var oid='PKJ-'+Date.now();
+  var ord={id:oid,img:S.selItem.img,name:S.selItem.name,dates:fD(S.selStart)+'-'+fD(S.selEnd)+' '+S.calY,dur:dur,total:S.lastTotal,status:'aktif'};
+  S.orders.unshift(ord);
+  document.getElementById('suc-amt').textContent='Rp '+S.lastTotal.toLocaleString('id')+' telah dibayarkan';
+  document.getElementById('suc-oid').textContent='Order ID: #'+oid;
+  document.getElementById('suc-img').src=S.selItem.img;
+  document.getElementById('suc-name').textContent=S.selItem.name;
+  document.getElementById('suc-dates').textContent=fD(S.selStart)+' - '+fD(S.selEnd)+' x '+dur+' hari';
+  go('success');
+}
+
+function gotoStep(n){
+  S.curStep=n;
+  for(var i=1;i<=3;i++){
+    var tab=document.getElementById('st'+i);
+    if(tab)tab.classList.toggle('on',i===n);
+  }
+  var c=document.getElementById('add-c'),f=document.getElementById('add-f');
+  if(!c||!f)return;
+  if(n===1){
+    var condHtml='';
+    ['Baru','Seperti Baru','Baik','Cukup Baik'].forEach(function(cond){
+      condHtml+='<div class="chip'+(cond===S.addForm.cond?' on':'')+'" onclick="selCond(this,\''+cond+'\')">'+cond+'</div>';
+    });
+    c.innerHTML='<div style="font-size:15px;font-weight:800;margin-bottom:10px">Foto Barang (maks. 8)</div><div class="pgrid" id="pg"></div>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Nama Barang *</div>'+
+      '<input class="inp" id="a-name" placeholder="Contoh: Sony A7III" value="'+S.addForm.name+'"/>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px;margin-top:10px">Kategori *</div>'+
+      '<select class="inp" id="a-cat"><option value="">Pilih...</option><option value="kamera">Kamera</option><option value="drone">Drone</option><option value="outdoor">Outdoor</option><option value="gaming">Gaming</option><option value="alat">Alat</option></select>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:8px;margin-top:10px">Kondisi *</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="cg">'+condHtml+'</div>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Deskripsi</div>'+
+      '<textarea class="inp" id="a-desc" rows="3" placeholder="Kondisi detail, spesifikasi...">'+S.addForm.desc+'</textarea>';
+    renderPG();
+    f.innerHTML='<button class="bp" onclick="nextStep()">Selanjutnya &rarr;</button>';
+  }else if(n===2){
+    c.innerHTML='<div style="font-size:15px;font-weight:800;margin-bottom:14px">Harga &amp; Ketersediaan</div>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Harga per Hari (Rp) *</div>'+
+      '<input class="inp" id="a-price" type="number" placeholder="150000" value="'+(S.addForm.price||'')+'"/>'+
+      '<div id="p-hint" style="font-size:12px;color:#10B981;margin:4px 0 10px"></div>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Harga per Minggu (Rp)</div>'+
+      '<input class="inp" id="a-pw" type="number" placeholder="Auto: 6x harian"/>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px;margin-top:10px">Harga per Bulan (Rp)</div>'+
+      '<input class="inp" id="a-pm" type="number" placeholder="Auto: 25x harian"/>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px;margin-top:10px">Deposit (Rp)</div>'+
+      '<input class="inp" id="a-dep" type="number" placeholder="Opsional"/>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px;margin-top:10px">Minimal Sewa</div>'+
+      '<select class="inp" id="a-min"><option value="1">1 Hari</option><option value="3">3 Hari</option><option value="7">1 Minggu</option></select>';
+    var pi=document.getElementById('a-price');if(pi)pi.addEventListener('input',autoHint);
+    f.innerHTML='<div style="display:flex;gap:8px"><button class="bs" style="flex:1" onclick="gotoStep(1)">&larr; Kembali</button><button class="bp" style="flex:2" onclick="nextStep()">Selanjutnya &rarr;</button></div>';
+  }else{
+    var delHtml='';
+    [['self','Ambil Sendiri'],['gosend','GoSend'],['both','Keduanya']].forEach(function(pair){
+      delHtml+='<div class="chip'+(S.addForm.delivery===pair[0]?' on':'')+'" onclick="selDel(this,\''+pair[0]+'\')">'+pair[1]+'</div>';
+    });
+    c.innerHTML='<div style="font-size:15px;font-weight:800;margin-bottom:12px">Lokasi &amp; Pengiriman</div>'+
+      '<div id="map-box" style="height:155px;border-radius:14px;overflow:hidden;position:relative;cursor:crosshair;margin-bottom:10px;background:linear-gradient(135deg,#e8f4f0,#dbeafe)" onclick="movePin(event)">'+
+      '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="text-align:center"><div style="font-size:32px">&#128506;</div><div style="font-size:12px;color:#64748B;margin-top:4px">Tap untuk pindahkan pin</div></div></div>'+
+      '<div id="map-pin" style="position:absolute;font-size:30px;top:50%;left:50%;transform:translate(-50%,-100%)">&#128205;</div></div>'+
+      '<button class="bs" style="margin-bottom:12px" onclick="useGPS()">&#128205; Pakai Lokasi GPS</button>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Alamat *</div>'+
+      '<input class="inp" id="a-addr" placeholder="Kemang, Jakarta Selatan" value="'+S.addForm.addr+'"/>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:8px;margin-top:10px">Metode Pengambilan</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="dg">'+delHtml+'</div>'+
+      '<div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:6px">Aturan Tambahan</div>'+
+      '<textarea class="inp" id="a-rules" rows="2" placeholder="Tidak boleh ke luar kota..."></textarea>';
+    f.innerHTML='<div style="display:flex;gap:8px"><button class="bs" style="flex:1" onclick="gotoStep(2)">&larr; Kembali</button><button class="bp" style="flex:2;background:#10B981" onclick="submitListing()">Terbitkan Iklan</button></div>';
+  }
+}
+function selCond(el,v){document.getElementById('cg').querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});el.classList.add('on');S.addForm.cond=v;}
+function selDel(el,v){document.getElementById('dg').querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});el.classList.add('on');S.addForm.delivery=v;}
+function autoHint(){var p=parseInt(document.getElementById('a-price')?document.getElementById('a-price').value:0)||0;var h=document.getElementById('p-hint');if(h&&p)h.textContent='Saran: Mingguan Rp '+(p*6).toLocaleString('id')+' - Bulanan Rp '+(p*25).toLocaleString('id');}
+function renderPG(){
+  var g=document.getElementById('pg');if(!g)return;
+  var h='';
+  S.addedPhotos.forEach(function(p,i){h+='<div class="pslot"><img src="'+p+'"/><div class="prm" onclick="rmPhoto('+i+')">x</div></div>';});
+  if(S.addedPhotos.length<8)h+='<div class="pslot empty" onclick="addPhoto()"><span style="font-size:28px;color:#CBD5E1">+</span><span style="font-size:10px;color:#FF6B35;font-weight:700;margin-top:4px">Tambah</span></div>';
+  g.innerHTML=h;
+}
+function addPhoto(){S.addedPhotos.push(PHOTOS[S.addedPhotos.length%PHOTOS.length]);renderPG();t('Foto ditambahkan!');}
+function rmPhoto(i){S.addedPhotos.splice(i,1);renderPG();}
+function nextStep(){
+  if(S.curStep===1){
+    var name=document.getElementById('a-name')?document.getElementById('a-name').value.trim():'';
+    var cat=document.getElementById('a-cat')?document.getElementById('a-cat').value:'';
+    if(!name){t('Masukkan nama barang!');return;}
+    if(!cat){t('Pilih kategori!');return;}
+    S.addForm.name=name;S.addForm.cat=cat;
+    S.addForm.desc=document.getElementById('a-desc')?document.getElementById('a-desc').value:'';
+  }else if(S.curStep===2){
+    var pr=parseInt(document.getElementById('a-price')?document.getElementById('a-price').value:0)||0;
+    if(!pr){t('Masukkan harga per hari!');return;}
+    S.addForm.price=pr;
+  }
+  if(S.curStep<3)gotoStep(S.curStep+1);
+}
+function movePin(e){
+  var box=document.getElementById('map-box'),pin=document.getElementById('map-pin');
+  if(!box||!pin)return;
+  var r=box.getBoundingClientRect();
+  pin.style.left=((e.clientX-r.left)/r.width*100).toFixed(1)+'%';
+  pin.style.top=((e.clientY-r.top)/r.height*100).toFixed(1)+'%';
+  t('Pin dipindahkan!');
+}
+function useGPS(){var a=document.getElementById('a-addr');if(a)a.value='Kemang, Jakarta Selatan 12790';t('Lokasi GPS digunakan!');}
+function submitListing(){
+  var addr=document.getElementById('a-addr')?document.getElementById('a-addr').value.trim():'';
+  if(!addr){t('Masukkan alamat!');return;}
+  var mid=Date.now();
+  S.myListings.unshift({_mid:mid,id:mid,name:S.addForm.name,cat:S.addForm.cat,price:S.addForm.price,weekly:S.addForm.price*6,monthly:S.addForm.price*25,rating:5.0,reviews:0,dist:'0.3',img:S.addedPhotos[0]||PHOTOS[0],available:true,desc:S.addForm.desc||'Barang dalam kondisi baik.',badges:[S.addForm.cond,'Listing Baru'],address:addr,_mine:true});
+  t('Iklan berhasil diterbitkan!');
+  setTimeout(function(){go('mylist');},1500);
+}
+
+function renderML(){
+  document.getElementById('ml-count').textContent=S.myListings.length+' listing aktif';
+  var g=document.getElementById('ml-grid');
+  if(!S.myListings.length){
+    g.innerHTML='<div style="text-align:center;padding:40px;color:#94A3B8"><div style="font-size:48px;margin-bottom:12px">&#128230;</div><div style="font-size:15px;font-weight:700;margin-bottom:8px">Belum ada iklan</div><div style="font-size:13px;margin-bottom:20px">Pasang iklan pertamamu!</div><button class="bp" onclick="go(\'add\')">+ Pasang Iklan</button></div>';
+    return;
+  }
+  var html='';
+  S.myListings.forEach(function(item){
+    html+='<div style="background:#fff;border-radius:16px;border:1px solid #E2E8F0;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)">';
+    html+='<img src="'+item.img+'" style="width:100%;height:140px;object-fit:cover" loading="lazy"/>';
+    html+='<div style="padding:12px">';
+    html+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">';
+    html+='<div style="font-size:15px;font-weight:800;flex:1">'+item.name+'</div>';
+    html+='<span class="bg">Aktif</span></div>';
+    html+='<div style="font-size:14px;font-weight:700;color:#FF6B35;margin-bottom:6px">Rp '+item.price.toLocaleString('id')+'/hari</div>';
+    html+='<div style="font-size:12px;color:#64748B;margin-bottom:10px">'+( item.address||'Jakarta')+' - 0 views</div>';
+    html+='<div style="display:flex;gap:6px">';
+    html+='<button class="bp" style="flex:1;padding:8px;font-size:12px" onclick="openItem('+item._mid+')">Lihat</button>';
+    html+='<button class="bs" style="flex:1;padding:8px;font-size:12px" onclick="t(\'Boost Rp 15.000/3hr\')">Boost</button>';
+    html+='<button style="padding:8px 10px;border-radius:12px;border:1px solid #FEE2E2;background:#FFF5F5;color:#DC2626;font-size:12px;font-weight:700;cursor:pointer" onclick="delL('+item._mid+')">Hapus</button>';
+    html+='</div></div></div>';
+  });
+  g.innerHTML=html;
+}
+function delL(mid){S.myListings=S.myListings.filter(function(l){return l._mid!==mid;});renderML();t('Iklan dihapus');}
+
+function selOTab(v){
+  ['r','l'].forEach(function(k){var el=document.getElementById('ot-'+k);el.style.background=k===v?'#FF6B35':'transparent';el.style.color=k===v?'#fff':'rgba(255,255,255,.5)';});
+  renderOrders(v);
+}
+function renderOrders(tab){
+  var list=document.getElementById('orders-list');
+  if(tab==='r'){
+    if(!S.orders.length){list.innerHTML='<div style="text-align:center;padding:40px;color:#94A3B8"><div style="font-size:40px;margin-bottom:12px">&#128203;</div><div style="font-weight:600">Belum ada pesanan</div></div>';return;}
+    var html='';
+    S.orders.forEach(function(o){
+      var badge=o.status==='aktif'?'<span class="bb">Aktif</span>':o.status==='selesai'?'<span class="bg">Selesai</span>':'<span class="br">Batal</span>';
+      html+='<div class="ocard">';
+      html+='<div style="display:flex;gap:12px;margin-bottom:10px">';
+      html+='<img src="'+o.img+'" style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0"/>';
+      html+='<div style="flex:1;min-width:0">';
+      html+='<div style="display:flex;justify-content:space-between;align-items:flex-start">';
+      html+='<div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+o.name+'</div>'+badge+'</div>';
+      html+='<div style="font-size:12px;color:#64748B;margin-top:3px">'+o.dates+' - '+o.dur+' hari</div>';
+      html+='<div style="font-size:14px;font-weight:700;color:#FF6B35;margin-top:3px">Rp '+(o.total||0).toLocaleString('id')+'</div></div></div>';
+      html+='<div style="display:flex;gap:8px">';
+      if(o.status==='aktif'){
+        html+='<button class="bp" style="flex:1;padding:9px;font-size:12px" onclick="t(\'Barang dikonfirmasi!\')">Konfirmasi Terima</button>';
+        html+='<button class="bs" style="flex:1;padding:9px;font-size:12px" onclick="go(\'chat\')">Chat</button>';
+      }else if(o.status==='selesai'){
+        html+='<button class="bp" style="flex:1;padding:9px;font-size:12px" onclick="showRev(\''+o.name+'\')">Beri Ulasan</button>';
+        html+='<button class="bs" style="flex:1;padding:9px;font-size:12px" onclick="t(\'Sewa lagi...\')">Sewa Lagi</button>';
+      }else{
+        html+='<button class="bs" style="flex:1;padding:9px;font-size:12px" onclick="t(\'Detail pesanan\')">Detail</button>';
+      }
+      html+='</div></div>';
+    });
+    list.innerHTML=html;
+  }else{
+    list.innerHTML='<div class="ocard"><div style="display:flex;gap:12px;margin-bottom:10px"><img src="https://images.unsplash.com/photo-1585282263861-f55e341878f8?w=200&q=80" style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0"/><div style="flex:1"><div style="display:flex;justify-content:space-between"><div style="font-size:14px;font-weight:700">GoPro Hero 11</div><span class="bb">Aktif</span></div><div style="font-size:12px;color:#64748B;margin-top:3px">Renter: Budi S. - 20-24 Apr 2026</div><div style="font-size:14px;font-weight:700;color:#FF6B35;margin-top:3px">Rp 520.000</div></div></div><div style="display:flex;gap:8px"><button class="bp" style="flex:1;padding:9px;font-size:12px" onclick="t(\'Pesanan dikonfirmasi!\')">Konfirmasi</button><button class="bs" style="flex:1;padding:9px;font-size:12px" onclick="go(\'chat\')">Chat</button></div></div>';
+  }
+}
+
+function showRev(name){document.getElementById('rev-for').textContent='untuk '+name;showOvl('rev-ovl');}
+function setRating(n){
+  S.curRating=n;
+  var lbs=['','Kecewa','Kurang','Cukup','Bagus','Luar Biasa!'];
+  document.getElementById('rev-lbl').textContent=lbs[n];
+  document.getElementById('rev-stars').querySelectorAll('span').forEach(function(s,i){s.style.filter=i<n?'none':'grayscale(1) opacity(.3)';});
+}
+function submitRev(){hideOvl('rev-ovl');t('Ulasan '+S.curRating+' bintang dikirim!');}
+
+function doSubscribe(){
+  S.isPaid=true;
+  var b=document.getElementById('plan-badge');
+  if(b){b.className='bpu';b.textContent='Paid Plan';}
+  t('Paid Plan aktif! Selamat!');
+  setTimeout(function(){go('profile');},1800);
+}
+
+function updProfile(){
+  var r=document.getElementById('p-rented'),l=document.getElementById('p-listed');
+  if(r)r.textContent=S.orders.length;
+  if(l)l.textContent=S.myListings.length;
+}
+
+window.onload=function(){
+  renderHG('all');
+  renderSL();
+  renderOrders('r');
+};
+
+</script>
+</body>
+</html>
